@@ -75,4 +75,115 @@ NCAA_filtered %>%
     Count = sum(!is.na(Average.Weight.of.Starting.Lineup))
   )
 ```
+```{r}
+library(dplyr)
+library(tidyr)
+library(ggplot2)
 
+NCAA_long <- NCAA %>%
+  pivot_longer(
+    cols = c(Average.Starter.Height,
+             Average.Weight.of.Starting.Lineup),
+    names_to = "Physical_Measure",
+    values_to = "Physical_Value"
+  ) %>%
+  pivot_longer(
+    cols = c(First.round.point.differential,
+             First.round.rebounding.differential),
+    names_to = "Performance_Measure",
+    values_to = "Differential"
+  )
+```
+```{r}
+ggplot(NCAA, aes(x = Average.Starter.Height,
+                 y = First.round.point.differential)) +
+  geom_point(size = 3) +
+  geom_smooth(method = "lm", se = FALSE) +
+  labs(
+    title = "Starter Height vs. Point Differential",
+    x = "Average Starter Height (inches)",
+    y = "Point Differential"
+  ) +
+  theme_minimal()
+
+ggplot(NCAA, aes(x = Average.Starter.Height,
+                 y = First.round.rebounding.differential)) +
+  geom_point(size = 3) +
+  geom_smooth(method = "lm", se = FALSE) +
+  labs(
+    title = "Starter Height vs. Rebounding Differential",
+    x = "Average Starter Height (inches)",
+    y = "Rebounding Differential"
+  ) +
+  theme_minimal()
+
+ggplot(NCAA, aes(x = Average.Weight.of.Starting.Lineup,
+                 y = First.round.point.differential)) +
+  geom_point(size = 3) +
+  geom_smooth(method = "lm", se = FALSE) +
+  labs(
+    title = "Starting Lineup Weight vs. Point Differential",
+    x = "Average Starting Lineup Weight (lbs)",
+    y = "Point Differential"
+  ) +
+  theme_minimal()
+
+ggplot(NCAA, aes(x = Average.Weight.of.Starting.Lineup,
+                 y = First.round.rebounding.differential)) +
+  geom_point(size = 3) +
+  geom_smooth(method = "lm", se = FALSE) +
+  labs(
+    title = "Starting Lineup Weight vs. Rebounding Differential",
+    x = "Average Starting Lineup Weight (lbs)",
+    y = "Rebounding Differential"
+  ) +
+  theme_minimal()
+```
+```{r}
+results <- data.frame(
+  Relationship = c(
+    "Height vs. Point Differential",
+    "Height vs. Rebounding Differential",
+    "Weight vs. Point Differential",
+    "Weight vs. Rebounding Differential"
+  )
+)
+
+ results$Correlation <- c(
+    cor(NCAA$Average.Starter.Height,
+        NCAA$First.round.point.differential,
+        use = "complete.obs"),
+
+    cor(NCAA$Average.Starter.Height,
+        NCAA$First.round.rebounding.differential,
+        use = "complete.obs"),
+
+    cor(NCAA$Average.Weight.of.Starting.Lineup,
+        NCAA$First.round.point.differential,
+        use = "complete.obs"),
+
+    cor(NCAA$Average.Weight.of.Starting.Lineup,
+        NCAA$First.round.rebounding.differential,
+        use = "complete.obs")
+  )
+
+  P_Value = c(
+    cor.test(NCAA$Average.Starter.Height,
+             NCAA$First.round.point.differential)$p.value,
+
+    cor.test(NCAA$Average.Starter.Height,
+             NCAA$First.round.rebounding.differential)$p.value,
+
+    cor.test(NCAA$Average.Weight.of.Starting.Lineup,
+             NCAA$First.round.point.differential)$p.value,
+
+    cor.test(NCAA$Average.Weight.of.Starting.Lineup,
+             NCAA$First.round.rebounding.differential)$p.value
+  )
+  
+results$R_Squared <- results$Correlation^2
+
+results <- results[order(-abs(results$Correlation)), ]
+
+print(results)
+```
