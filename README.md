@@ -1,15 +1,11 @@
 ## Visualizations
 These first two visualizations compare the average height and weight of the starting lineups of high seeds versus low seeds from the 2026 NCAA tournament. The high seeds are only the one and two seeds from the tournament, which were Duke, Michigan, Florida, Arizona, UConn, Iowa State, Houston, and Purdue. The low seeds are made up of the 15 and 16 seeds from the tournament that these one and two seeds played against in round one, which are Siena, Howard, Praire View A&M, LIU, Furman, Tennessee State, Idaho, and Queens (NC).
-<table>
-  <tr>
-    <td>
-      <img src="000017.png" width="450">
-    </td>
-    <td>
-      <img src="00001b.png" width="450">
-    </td>
-  </tr>
-</table>
+<p align="left">
+  <img src="00001b.png" width="600">
+</p>
+<p align="right">
+  <img src="000017.png" width="600">
+</p>
 
 
 The next four visualizations look at the effect that physical size has on team success. The first two scatterplots compare average starter height of these same sixteen NCAA tournament teams with their point differential in their round one game as well as their rebounding differential in that game, respectively. The second two compare average starter weights with point and rebounding differential in the teams' round one games. All plots include a line of best fit to help visualize the relationship between the two variables. 
